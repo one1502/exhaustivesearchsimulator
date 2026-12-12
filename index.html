@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exhaustive TSP Lab</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263852;--text:#eaf2ff;--muted:#8fa3bf;--cyan:#49e3dc;--blue:#6795ff;--pink:#ff6d9e;--green:#8ef0b2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172b49 0,transparent 34%),radial-gradient(circle at 100% 20%,#182342 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1240px;margin:auto;padding:28px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#071321;font-size:22px;font-weight:900;box-shadow:0 8px 30px #49e3dc33}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.brand h1{font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:-1px}.top-tag{border:1px solid #31506b;color:#b8cce5;background:#102037;padding:8px 13px;border-radius:99px;font-size:12px}
+.hero{margin:0 0 22px;color:var(--muted);max-width:760px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,.9fr);gap:18px}.panel{background:linear-gradient(145deg,#111e31ee,#0d1727ee);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 55px #0003;overflow:hidden}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font-size:15px;margin:0}.sub{font-size:12px;color:var(--muted)}.canvas-wrap{padding:12px;position:relative}canvas{width:100%;height:430px;display:block;background:radial-gradient(ellipse at center,#15253b,#0b1422 72%);border:1px solid #23354d;border-radius:14px}.legend{display:flex;gap:15px;flex-wrap:wrap;padding:0 8px 8px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.controls{padding:18px;display:grid;gap:16px}.field label{display:flex;justify-content:space-between;color:#c6d5e8;font-size:12px;font-weight:700;margin-bottom:8px}.field input[type=range]{width:100%;accent-color:var(--cyan)}.field input[type=number]{width:100%;background:#0b1524;color:var(--text);border:1px solid #30445e;border-radius:10px;padding:10px}.btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:1px solid #334b68;border-radius:11px;padding:11px 13px;color:var(--text);background:#17283e;font-weight:750;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-1px);border-color:var(--cyan)}.primary{background:linear-gradient(110deg,#35cfc9,#6594ff);border:0;color:#071522}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0c1727;border:1px solid #243750;border-radius:13px;padding:13px}.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.metric strong{font-size:21px;letter-spacing:-.5px}.metric .unit{font-size:11px;color:var(--muted);font-weight:500}.result{padding:16px 18px;border-top:1px solid var(--line)}.result h3{font-size:13px;margin:0 0 8px;color:var(--green)}.route{font:12px/1.8 ui-monospace,SFMono-Regular,monospace;color:#d7e8ff;overflow-wrap:anywhere}.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}.bottom{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.info{padding:17px 20px}.info h3{font-size:14px;margin:0 0 7px}.info p{font-size:12px;color:var(--muted);margin:0}.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#173b3b;color:var(--cyan);font-size:10px;font-weight:800;margin-left:6px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}.top-tag{display:none}canvas{height:350px}}@media(max-width:480px){.wrap{padding:18px 12px 35px}.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:18px}.panel-head{padding:14px}.controls{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top">
+  <div class="brand"><div class="logo">⌁</div><div><div class="eyebrow">ALGORITHM VISUALIZER</div><h1>Exhaustive TSP Lab</h1></div></div>
+  <div class="top-tag">● INTERACTIVE SIMULATION&nbsp; / &nbsp;v1.0</div>
+ </header>
+ <p class="hero">Visualisasikan bagaimana algoritma <b>Exhaustive Search</b> mencoba seluruh kemungkinan rute untuk menemukan perjalanan terpendek pada <i>Travelling Salesperson Problem</i> (TSP).</p>
+ <main class="layout">
+  <section class="panel">
+   <div class="panel-head"><div><h2>Visualisasi Peta Rute</h2><div class="sub">Node = kota · Garis = jalur perjalanan</div></div><span class="pill">LIVE CANVAS</span></div>
+   <div class="canvas-wrap"><canvas id="map" width="900" height="560"></canvas></div>
+   <div class="legend"><span><i class="dot" style="background:#60758f"></i>Rute kandidat</span><span><i class="dot" style="background:#49e3dc"></i>Rute terbaik</span><span><i class="dot" style="background:#ff6d9e"></i>Kota awal</span></div>
+  </section>
+  <aside class="panel">
+   <div class="panel-head"><div><h2>Control Center</h2><div class="sub">Atur parameter simulasi</div></div><span class="sub">TSP / BRUTE FORCE</span></div>
+   <div class="controls">
+    <div class="field"><label for="cities">Jumlah kota <b id="cityVal">7</b></label><input id="cities" type="range" min="4" max="10" value="7"></div>
+    <div class="field"><label for="speed">Kecepatan visualisasi <b id="speedVal">Cepat</b></label><input id="speed" type="range" min="1" max="100" value="80"></div>
+    <div class="field"><label for="seed">Jarak maksimum antarkota</label><input id="seed" type="number" min="100" max="1000" value="500"></div>
+    <div class="btns"><button class="btn" id="generate">↻ Buat Kota</button><button class="btn primary" id="run">▶ Jalankan</button><button class="btn" id="step">→ 1 Langkah</button><button class="btn" id="reset">■ Reset</button></div>
+    <div class="metrics">
+     <div class="metric"><small>Kombinasi diperiksa</small><strong id="checked">0</strong></div>
+     <div class="metric"><small>Total kemungkinan</small><strong id="total">720</strong></div>
+     <div class="metric"><small>Jarak terbaik</small><strong id="best">—</strong><span class="unit"> satuan</span></div>
+     <div class="metric"><small>Progress</small><strong id="progress">0%</strong></div>
+    </div>
+   </div>
+   <div class="result"><h3>✦ Rute Terpendek</h3><div class="route" id="route">Jalankan simulasi untuk menemukan rute terbaik.</div><div class="status" id="status">Siap. Titik awal adalah Kota A.</div></div>
+  </aside>
+ </main>
+ <div class="bottom">
+  <section class="panel info"><h3>Bagaimana Exhaustive Search bekerja?</h3><p>Algoritma menetapkan Kota A sebagai titik awal, lalu menghasilkan semua permutasi kota lainnya. Setiap rute dihitung total jaraknya dan dibandingkan dengan solusi terbaik sementara.</p></section>
+  <section class="panel info"><h3>Kompleksitas Algoritma <span class="pill">FAKTORIAL</span></h3><p>Untuk n kota, jumlah rute yang diperiksa adalah (n−1)!. Kompleksitas waktunya O(n!), sehingga metode ini cocok untuk jumlah kota kecil dan menjadi pembanding solusi optimal.</p></section>
+ </div>
+</div>
+<script>
+const canvas=document.getElementById('map'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let cities=[],perms=[],index=0,bestDist=Infinity,bestRoute=null,currentRoute=null,timer=null,distMax=500;
+const names='ABCDEFGHIJ'.split('');
+function factorial(n){let x=1;for(let i=2;i<=n;i++)x*=i;return x}
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function routeDistance(route){let d=0;for(let i=0;i<route.length;i++)d+=distance(cities[route[i]],cities[route[(i+1)%route.length]]);return d}
+function makeCities(){stop();const n=+$('cities').value;distMax=Math.max(100,Math.min(1000,+$('seed').value||500));cities=Array.from({length:n},()=>({x:70+Math.random()*760,y:65+Math.random()*430}));perms=[];index=0;bestDist=Infinity;bestRoute=null;currentRoute=null;draw();update();$('status').textContent='Kota berhasil dibuat. Klik Jalankan untuk memulai.';$('route').textContent='Menunggu hasil simulasi.'}
+function permutations(arr){if(arr.length<=1)return [arr];let out=[];arr.forEach((v,i)=>permutations(arr.filter((_,j)=>i!==j)).forEach(p=>out.push([v,...p])));return out}
+function prepare(){perms=permutations(Array.from({length:cities.length-1},(_,i)=>i+1));index=0;bestDist=Infinity;bestRoute=null;currentRoute=null;update()}
+function evaluate(){if(index>=perms.length)return false;const route=[0,...perms[index]];const d=routeDistance(route);currentRoute=route;if(d<bestDist){bestDist=d;bestRoute=route.slice()}index++;update();draw();if(index===perms.length){stop();currentRoute=null;draw();$('status').textContent='Selesai! Seluruh kemungkinan rute telah diperiksa.';$('route').textContent=bestRoute.map(i=>'Kota '+names[i]).join(' → ')+' → Kota '+names[0];return false}return true}
+function update(){const total=factorial(cities.length-1);$('checked').textContent=index.toLocaleString('id-ID');$('total').textContent=total.toLocaleString('id-ID');$('best').textContent=Number.isFinite(bestDist)?bestDist.toFixed(1):'—';$('progress').textContent=Math.round(index/total*100)+'%';$('cityVal').textContent=cities.length}
+function draw(){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.save();ctx.strokeStyle='#1b2b40';ctx.lineWidth=1;for(let x=30;x<w;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=25;y<h;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}ctx.restore();
+ if(bestRoute){drawRoute(bestRoute,'#49e3dc',4,.95)}if(currentRoute){drawRoute(currentRoute,'#ffbd6b',2,.7)}
+ cities.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,15,0,Math.PI*2);ctx.fillStyle=i===0?'#ff6d9e':'#1c3550';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=i===0?'#ff9ab9':'#5c83a8';ctx.stroke();ctx.fillStyle='#f2f7ff';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(names[i],p.x,p.y);ctx.font='11px system-ui';ctx.fillStyle='#90a7c3';ctx.fillText('Kota '+names[i],p.x,p.y+27)})}
+function drawRoute(route,color,width,alpha){ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();route.forEach((id,i)=>{const p=cities[id];if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});const p=cities[route[0]];ctx.lineTo(p.x,p.y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.shadowColor=color;ctx.shadowBlur=12;ctx.stroke();ctx.restore()}
+function stop(){if(timer){clearInterval(timer);timer=null}$('run').textContent='▶ Jalankan'}
+function run(){if(index>=perms.length)prepare();if(timer){stop();return}$('run').textContent='Ⅱ Pause';const delay= Math.max(5,Math.round(1000-(+$('speed').value)*9.5));timer=setInterval(()=>{if(!evaluate())stop()},delay)}
+function reset(){stop();prepare();currentRoute=null;draw();$('route').textContent='Jalankan simulasi untuk menemukan rute terbaik.';$('status').textContent='Simulasi di-reset.'}
+$('cities').addEventListener('input',()=>{$('cityVal').textContent=$('cities').value});
+$('speed').addEventListener('input',()=>{$('speedVal').textContent=+$('speed').value>75?'Cepat':+$('speed').value>35?'Sedang':'Lambat'});
+$('generate').onclick=makeCities;$('reset').onclick=reset;$('run').onclick=run;
+$('step').onclick=()=>{stop();if(index>=perms.length)prepare();evaluate()};
+makeCities();
+</script>
+</body>
+</html>
